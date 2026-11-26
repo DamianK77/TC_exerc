@@ -170,3 +170,57 @@ Przykłady częściowo z książki Technika cyfrowa. Zbiór zadań z rozwiązani
     $Y = \bar{A}B+BC+\bar{B}\bar{C}D$
 
 \end{enumerate}
+
+\subsubsection*{Zadania praktyczne}
+\begin{enumerate}
+    \item Zaprojektuj 5-wejściowy (oznaczenia wejść X0, X1, X2, X3, X4) i 2-wyjściowy (oznaczenia wyjść Y0, Y1) układ kombincyjny. \\ Sekwencja wejściowa reprezentuje 5 bitową liczbę w kodzie Greya (X0 jest bitem najbardziej znaczącym). \\ Na wyjściu Y0 pojawia się 1 w momencie gdy liczba jest podzielna przez 3, w przeciwnym wypadku wyjście Y0 jest w stanie 0. \\ Na wyjściu Y1 pojawia się 1 w momencie gdy liczba jest podzielna przez 5, w przeciwnym wypadku wyjście Y1 jest w stanie 0. \\ Liczbę 0 należy uwzględnić jako podzielne przez 3 jak i przez 5. \\ \\ W rozwiązaniu należy wykorzystać: \begin{itemize}
+        \item 2 multipleksery 4x1 (po jednym na każde wyjście)
+        \item bramki NAND i NOT przy realizacji wyjścia Y0
+        \item bramki NOR i NOT przy realizacji wyjścia Y1.
+    \end{itemize}
+    W rozwiązaniu nleży podać: \begin{itemize}
+        \item Tablice Karnaugh'a układu
+        \item Minimalną postać funkcji podawanych na wejścia informacyjne multiplekserów
+        \item Rysunek schematu ideowego układu
+    \end{itemize}
+
+    \item Zaprojektować układ kombinacyjny, który dla pary liczb A(a2a1a0) i B(b1b0) realizuje funkcję f(a2, a1, a0, b1, b0). \begin{itemize}
+        \item f(a2, a1, a0, b1, b0) = 1, jeżeli A i B są liczbami względnie pierwszymi;
+        \item f(a2, a1, a0, b1, b0) = 0, w przeciwnym wypadku.
+        \end{itemize}
+
+        Układ należy zrealizować używając jednego multipleksera 4/1 oraz bramek NAND. Rozwiązanie powinno zawierać:
+        \begin{itemize}
+            \item tablicę układu
+            \item tablice Karnaugh'a funkcji podawanych na wejścia informacyjne multipleksera
+            \item minimalną postać funkcji podawanych na wejścia informacyjne multipleksera
+            \item schemat ideowy układu
+        \end{itemize}
+        Uwaga: Liczby względnie pierwsze to liczby, których największym wspólnym dzielnikiem jest 1. Przykładowo 0 i 2 mają wspólny
+        dzielnik równy 2.
+    
+    \item Na przemysłową wagę trafiają cztery typy produktów. Waga dokonuje pomiaru i przedstawia wynik w postaci 3-bitowej liczby (w myśl zasady: większa waga - większa liczba).
+    Zaprojektować układ sprawdzający, czy waga produktów mieści się w zadanych granicach tolerancji.
+    Produkt jest identyfikowany kodem od 00 do 11, wprowadzanym na wejścia $P_1$ $P_0$ projektowanego układu, zaś wynik ważenia podawany jest na wejścia $W_2$ $W_1$ $W_0$.
+    Układ odpowiada na wyjściach $O_1$ $O_0$ stanami odpowiednio:
+    \begin{itemize}
+        \item 00 - produkt ma wagę w zakresie tolerancji,
+        \item 10 - produkt zbyt lekki, 
+        \item 01 - produkt zbyt ciężki.
+    \end{itemize}
+    Dla produktów o poszczególnych kodach przyjęto zakresy akceptowanych wag:
+    \begin{itemize}
+        \item $P_1$$P_0$ = 00 - waga od 3 do 5,
+        \item $P_1$$P_0$ = 01 - waga od 4 do 6,
+        \item $P_1$$P_0$ = 10 - waga od 2 do 4,
+        \item $P_1$$P_0$ = 11 - waga od 5 i więcej.
+    \end{itemize}
+    Zrealizować układ z wykorzystaniem bramek NAND i MPX 8x1. Do wejść adresowych
+    multiplekserów podłączyć $W_2$ $W_1$ $W_0$, podłączając $W_2$ do najstarszego bitu adresowego multiplekserów, $W_0$ do najmłodszego.
+    Podać:
+    \begin{itemize}
+        \item tabelę układu w formie tablicy Karnaugha,
+        \item minimalne funkcje podłączone do wejść multiplekserów,
+        \item schemat układu realizującego O1.
+    \end{itemize}
+\end{enumerate}
