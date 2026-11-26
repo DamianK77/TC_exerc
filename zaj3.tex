@@ -81,6 +81,50 @@ Skoro już zminimalizowaliśmy funkcję, pokażmy co tak na prawdę nam to dało
 
 To koniec naszego zadania. Co warto zauważyć, wielkość naszego układu i jego skomplikowanie bezpośrednio wynika ze skomplikowania równania. Minimalizacja pozwala nam więc znacznie ograniczyć ilość elementów w układzie, obniżając jego koszty wykonania.
 
+\subsubsection*{Multipleksery}
+Weźmy funkcję zapisaną w postaci: $$\Pi (0,1,3,4,9,10,13,14,16,19,20,23,25,26,29,30)$$
+Jest to funkcja 5 zmiennych $a,b,c,d,e$. W postaci pojedynczej tabliczki Karnaugh minimalizacja byłaby dość skomplikowana, a minimalna postać zawierałaby wiele czynników. Multipleksery (MPX) pomagają nam uprościć funkcję rozbijając dużą tabliczkę Karnaugh na kilka mniejszych.
+
+Multipleksery to układy przekazujące sygnał z wybranego przez \textbf{bity adresowe} wejścia \textbf{informacyjnego} na \textbf{wyjście} multipleksera. Multipleksery mogą mieć różną wielkość, którą zapisuje się następująco: multiplekser 4x1 to taki, który ma 4 wejścia informacyjne. Ilość wejść adresowych to \textbf{ilość bitów potrzebnyc do zapisania liczby wejść informacyjnych}, czyli w tym przypadku 2 bity. Analogicznie, multiplekser 8x1 będzie miał 8 wejść informacyjnych i 3 wejścia adresowe. Wejścia adresowe oznaczamy $S$, a informacyjne $J$. Wejście $S_0$ jest bitem najmniej znaczącym liczby \textbf{binarnej!} tworzonej przez bity $S$. Bity S tworzą liczbę \textbf{binarną} wskazującą na numer wejścia informacyjnego przekazywanego na wyjście. Podając $S_0 = 0$ i $S_1 = 1$ multiplekser będzie przekazywał na wyjście $Y$ sygnał z wejścia informacyjnego $J_2$.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.3\textwidth]{img/mpx.png}
+    \caption{Multiplekser 4x1}
+\end{figure}
+
+Realizując zadanie z użyciem multipleksera musimy zdecydować, które wejścia będziemy podawać na wejścia adresowe multipleksera. Mogą to być dowolne wejścia, chyba, że wynikają one z treści zadania. Tu podajmy na wejścia adresowe bity $d$ i $e$. Teraz powinniśmy wyznaczyć minimalne postacie funkcji podawanych na wejścia informacyjne multipleksera. W tym celu dzielimy tabliczkę Karnaugh układu na segmenty odpowiadające \textbf{każdej kombinacji wejść informacyjnych}. W tym przypadku wejścia układu $d$ i $e$ są podawane na wejścia informacyjne, więc każdej kombinacji bitów $d$ i $e$ będzie odpowiadał segment tabeli Karnaugh. W tym przypadku segmenty będą odpowiadać kolumnom w tabeli.
+
+\begin{table}[H]
+    \centering
+    \begin{tabular}{|l|c|c|c|c|} \hline
+        \diagbox[width=5em,height=3em]{A B C}{D E}
+        & 0 0 ($J_0$) & 0 1 ($J_1$) & 1 1 ($J_3$)& 1 0 ($J_2$)\\
+        \hline
+        0 0 0 & 0&0&0&1 \\
+        0 0 1 & 0&1&1&1 \\
+        0 1 1 & 1&0&1&0 \\
+        0 1 0 & 1&0&1&0 \\
+        1 1 0 & 1&0&1&0 \\
+        1 1 1 & 1&0&1&0 \\
+        1 0 1 & 0&1&0&1 \\
+        1 0 0 & 0&1&0&1 \\
+        \hline
+    \end{tabular}
+\end{table}
+
+Minimalizujemy każdą z sekcji osobno. Warto zauważyć, że w tabliczce zakodowanej kodem Graya wejścia adresowe \textbf{nie są po kolei}. W równaniach na wejścia informacyjne $J$ nie będą występować zmienne podane na wejścia adresowe (bo są niezmienne w każdej sekcji). Minimalizując każdą z kolumn otrzymujemy (minimalizuję w tym przypadku po jedynkach):
+
+$$J_0 = B$$ $$J_1 = A\bar{B} + \bar{B}C$$ $$J_2 = \bar{B}$$ $$J_3 = B + \bar{A}C$$
+
+To nasze minimalne postaci podawane na wejścia informacyjne. Można teraz syntezować układy kombinacyjne odpowiadające każdemu wejściu informcyjnemu i podłączyć je do multipleksera (uwaga, na rysunku z symulatora miejsca $S_0$ i $S_1$ są odwrócone, ale nadal $S_0$ to najmniej znaczący bit):
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.7\textwidth]{img/mpx_schematic.png}
+    \caption{Synteza układu z MPX 4x1}
+\end{figure}
+
 \subsubsection*{Przykłady minimalizacji}
 Przykłady częściowo z książki Technika cyfrowa. Zbiór zadań z rozwiązaniami Jerzy Tyszer, Grzegorz Mrugalski, Artur Pogiel, Dariusz Czysz
 \begin{enumerate}
