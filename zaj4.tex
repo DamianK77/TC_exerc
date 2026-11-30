@@ -179,3 +179,20 @@ Teraz należy skonstruować dekoder, czyli układ umieszczony na końcu łańcuc
 W tym przypadku dekoder ma bardzo prostą postać, składającą się jedynie z przewodu ($p_1$ jest bezpośrednio naszym wyjściem). Przy innym kodowaniu stanów oraz w innych zadaniach dekoder może być bardziej skomplikowany.
 
 To koniec zadania, mamy określone wzory na przeniesienia oraz na wyjście układu. Jesteśmy więc w stanie skonstruować pojedynczy bok układu iteracyjnego oraz dekoder. Jeżeli w zadaniu jest wyszczególniona potrzeba narysowania bloku, należy go syntezować na podstawie tych równań (tak jak to było zrobione w poprzednim zadaniu).
+
+\subsubsection*{Przykłady do układów iteracyjnych:}
+
+\begin{enumerate}
+    \item Sumator dwóch liczb - na każdy blok podawana para bitów, po jednym z liczby A i B, podawane od liczby najmniej do najbardziej znaczącej.
+    \item Układ sprawdzający, czy liczba jedynek w ciągu jest podzielna przez 5. Na każdy blok podawany jest jeden bit ciągu.
+    \item Komparator liczb od strony najmniej znaczącej. Na każdy blok podawana para bitów, po jednym z każdej liczby.
+    \item Zaprojektuj układ iteracyjny stanowiący fragment zamka szyfrowego. Powinien on pobierać jako wejście 8 bitów klucza (w psotaci binarnej), po 1 bicie na bloczek. Po podaniu sekwencji \textbf{101010} na wyjściu układu (1 bit wyjścia Y uzyskany na wyjściu dekodera stanu) powinno pojawić się 1. W przeciwnym wypadku wyjście jest w stanie 0.
+    Układ zakłada, że użytkownik może popełnić \textbf{jeden błąd} w wprowadzanej sekwencji, tj. 101110 otworzy zamek, ale 100110 już nie. W rozwiązaniu należy wykorzystać minimalną postać sumacyjną dla funkcji przeniesienia i iloczynową dla funkcji dekodera. \\ \\
+    Rozwiązanie powinno zawierać: \begin{itemize}
+        \item Tabelę układu albo graf układu
+        \item Słowny opis znaczenia poszczególnych stanów,
+        \item Minimalną postać funkcji przeniesienia,
+        \item Minimalną postać funkcji dekodera wyjściowego,
+        \item Wartości początkowe wektora przeniesień.
+    \end{itemize}
+\end{enumerate}
