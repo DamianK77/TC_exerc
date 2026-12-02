@@ -21,6 +21,41 @@ TODO
         \hline
     \end{tabular}
     \end{table}
-    \item 
+
+    \item Minimalizacja stanów Mealy'ego - przykład na podstawie tabeli przejść \begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        Stan & 00 & 01 & 10 & 11\\
+        \hline
+        A & A/0 & G/x & E/x & -/x\\
+        B & F/0 & -/x & B/0 & D/0\\
+        C & F/x & C/1 & -/x & H/1\\
+        D & -/x & C/x & E/x & D/0\\
+        E & A/x & -/x & E/1 & D/x\\
+        F & F/0 & C/x & B/0 & -/x\\
+        G & F/x & G/1 & -/x & D/x\\
+        H & -/x & -/x & E/1 & H/1\\
+        \hline
+    \end{tabular}
+    \end{table}
+
+    \item Minimalizacja stanów Mealy'ego - przykład na podstawie tabeli przejść \begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|}
+        Stan & 00 & 01 & 10 & 11\\
+        \hline
+        A & C/x & E/1 & A/1 & -/0\\
+        B & D/0 & E/1 & A/1 & E/x\\
+        C & B/0 & B/1 & G/1 & A/1\\
+        D & E/0 & D/x & G/1 & A/1\\
+        E & -/x & C/x & -/1 & A/x\\
+        F & F/x & B/0 & G/1 & A/1\\
+        G & E/1 & A/1 & G/x & A/1\\
+        \hline
+    \end{tabular}
+    \end{table}
+
+    \item Układ wykonujący mnożenie przez 5 liczby wejściowej. Podajemy po jednym bicie od bitu najbardziej znaczącego. 4 bity stanu reprezentujące bufor przesuwny. Po podaniu 1, do bufora dodajemy 5 binarnie. Bufor przy każdym przejściu przesuwamy w prawo. Na wyjście podajemy skrajny prawy bit bufora.
+    \item Układ wykonujący dzielenie przez 5 liczby wejściowej. Podajemy po jednym bicie od najbardziej znaczącego. Stan reprezentuje bufor 4-bitowy. Przy przejściu, przesuwamy bufor w lewo o jedną pozycję i w skrajnej prawej pozycji zapisujemy bit, który został podany jako bit wejściowy w danym przejściu. Jeżeli w buforze mieści się 5, odejmujemy 5 od bufora i na wyjściu podajemy 1.
 
 \end{enumerate}
