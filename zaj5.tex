@@ -1,0 +1,26 @@
+\section{Układy sekwencyjne synchroniczne}
+TODO
+
+\subsubsection*{Przykłady do układów sekwencyjnych synchronicznych:}
+\begin{enumerate}
+    \item Detekcja sekwencji "011" - przerzutniki SR
+    \item Detekcja sekwencji "10X1" - przerzutniki T
+    \item Detekcja wystąpienia trzech "1" w sekwencji - przykład różnicy w układach Moore'a i Mealy'ego
+    \item Minimalizacja stanów wstęp - detekcja 0101 lub 10001
+    \item Minimalizacja stanów - przykład na podstawie tabeli przejść \begin{table}[h]
+    \centering
+    \begin{tabular}{|c|c|c|c|c|c|}
+        Stan & 00 & 01 & 11 & 10 & Y\\
+        \hline
+        A & A & D & - & D & 0\\
+        B & A & B & C & D & 1\\
+        C & - & B & C & D & 1\\
+        D & A & - & E & D & 0\\
+        E & - & F & E & D & 0\\
+        F & A & F & E & - & 0\\
+        \hline
+    \end{tabular}
+    \end{table}
+    \item 
+
+\end{enumerate}
